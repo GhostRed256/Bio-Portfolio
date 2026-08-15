@@ -61,6 +61,8 @@ export function ThemeDial() {
                 className="relative w-14 h-14 rounded-full bg-white/30 dark:bg-black/30 backdrop-blur-xl border border-white/40 dark:border-white/20 shadow-lg flex items-center justify-center overflow-hidden group"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Toggle theme menu"
+                aria-expanded={isOpen}
             >
                 {/* Animated gradient ring */}
                 <motion.div
@@ -117,6 +119,7 @@ export function ThemeDial() {
                                 <button
                                     onClick={handlePrev}
                                     className="p-1 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors"
+                                    aria-label="Previous theme"
                                 >
                                     <ChevronLeft size={20} />
                                 </button>
@@ -134,6 +137,7 @@ export function ThemeDial() {
                                 <button
                                     onClick={handleNext}
                                     className="p-1 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors"
+                                    aria-label="Next theme"
                                 >
                                     <ChevronRight size={20} />
                                 </button>
@@ -165,6 +169,7 @@ export function ThemeDial() {
                             <button
                                 onClick={toggleDayNight}
                                 className="relative w-16 h-8 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 dark:from-indigo-600 dark:to-purple-800 p-1 transition-all"
+                                aria-label="Toggle day/night mode"
                             >
                                 <motion.div
                                     className="w-6 h-6 rounded-full bg-white shadow-md flex items-center justify-center"
