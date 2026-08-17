@@ -1,0 +1,3 @@
+## 2026-08-17 - Custom Interactive Icons A11y
+**Learning:** Custom interactive icons without native semantic meaning (like dots for theme selection, or stylized switches) are frequently missing necessary screen-reader context. The `role="switch"` pattern with `aria-checked` is specifically useful for visual toggles (like Day/Night modes) instead of a simple button role, and `aria-pressed` is crucial for identifying active states within custom toggle groups (like theme dots).
+**Action:** When auditing or building custom toggles and selection groups, ensure we don't just rely on visual indicators (like background color changes) for active state, and apply `aria-pressed` for item selection and `role="switch"` + `aria-checked` for binary state toggles.
