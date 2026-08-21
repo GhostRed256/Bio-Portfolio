@@ -101,8 +101,10 @@ export function Navbar() {
 
                     {/* Mobile Toggle */}
                     <button
-                        className="md:hidden p-2 text-foreground"
+                        className="md:hidden p-2 text-foreground focus-visible:ring-2 focus-visible:ring-primary rounded-md"
                         onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
