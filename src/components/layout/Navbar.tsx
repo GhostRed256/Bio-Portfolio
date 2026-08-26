@@ -101,7 +101,10 @@ export function Navbar() {
 
                     {/* Mobile Toggle */}
                     <button
-                        className="md:hidden p-2 text-foreground"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-menu"
+                        className="md:hidden p-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
                         onClick={() => setIsOpen(!isOpen)}
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -112,6 +115,7 @@ export function Navbar() {
                 <AnimatePresence>
                     {isOpen && (
                         <motion.div
+                            id="mobile-menu"
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
