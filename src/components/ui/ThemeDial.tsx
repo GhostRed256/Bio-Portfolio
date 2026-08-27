@@ -58,9 +58,11 @@ export function ThemeDial() {
             {/* Main Dial Button */}
             <motion.button
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative w-14 h-14 rounded-full bg-white/30 dark:bg-black/30 backdrop-blur-xl border border-white/40 dark:border-white/20 shadow-lg flex items-center justify-center overflow-hidden group"
+                className="relative w-14 h-14 rounded-full bg-white/30 dark:bg-black/30 backdrop-blur-xl border border-white/40 dark:border-white/20 shadow-lg flex items-center justify-center overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                aria-label="Toggle theme settings"
+                aria-expanded={isOpen}
             >
                 {/* Animated gradient ring */}
                 <motion.div
@@ -116,9 +118,10 @@ export function ThemeDial() {
                             <div className="flex items-center justify-between bg-white/30 dark:bg-black/30 rounded-xl p-3">
                                 <button
                                     onClick={handlePrev}
-                                    className="p-1 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors"
+                                    className="p-1 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    aria-label="Previous theme"
                                 >
-                                    <ChevronLeft size={20} />
+                                    <ChevronLeft size={20} aria-hidden="true" />
                                 </button>
 
                                 <motion.div
@@ -133,9 +136,10 @@ export function ThemeDial() {
 
                                 <button
                                     onClick={handleNext}
-                                    className="p-1 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors"
+                                    className="p-1 rounded-full hover:bg-white/30 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    aria-label="Next theme"
                                 >
-                                    <ChevronRight size={20} />
+                                    <ChevronRight size={20} aria-hidden="true" />
                                 </button>
                             </div>
 
@@ -159,12 +163,13 @@ export function ThemeDial() {
 
                         {/* Day/Night Toggle */}
                         <div className="flex items-center justify-between pt-3 border-t border-white/20">
-                            <span className="text-sm font-medium text-foreground/80">
+                            <span className="text-sm font-medium text-foreground/80" id="day-night-toggle-label">
                                 {isDay ? "Day Mode" : "Night Mode"}
                             </span>
                             <button
                                 onClick={toggleDayNight}
-                                className="relative w-16 h-8 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 dark:from-indigo-600 dark:to-purple-800 p-1 transition-all"
+                                className="relative w-16 h-8 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 dark:from-indigo-600 dark:to-purple-800 p-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                                aria-labelledby="day-night-toggle-label"
                             >
                                 <motion.div
                                     className="w-6 h-6 rounded-full bg-white shadow-md flex items-center justify-center"
@@ -172,9 +177,9 @@ export function ThemeDial() {
                                     transition={{ type: "spring", stiffness: 500, damping: 30 }}
                                 >
                                     {isDay ? (
-                                        <Sun size={14} className="text-amber-500" />
+                                        <Sun size={14} className="text-amber-500" aria-hidden="true" />
                                     ) : (
-                                        <Moon size={14} className="text-indigo-600" />
+                                        <Moon size={14} className="text-indigo-600" aria-hidden="true" />
                                     )}
                                 </motion.div>
                             </button>
