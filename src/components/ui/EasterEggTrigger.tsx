@@ -43,10 +43,12 @@ export function EasterEggTrigger() {
                     <motion.button
                         layoutId="arcade-system"
                         onClick={handleClick}
-                        className="group flex items-center gap-1.5 px-2 py-1 rounded-full text-muted-foreground/30 hover:text-primary/60 transition-colors cursor-default hover:cursor-pointer"
+                        className="group flex items-center gap-1.5 px-2 py-1 rounded-full text-muted-foreground/30 hover:text-primary/60 transition-colors cursor-default hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         title="Let's play?"
+                        aria-label="Play arcade game"
+                        aria-expanded={isGameOpen}
                     >
                         <Gamepad2
                             size={12}
