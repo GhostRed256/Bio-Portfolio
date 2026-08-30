@@ -1,0 +1,3 @@
+## 2024-05-17 - Framer Motion Accessibility Default Omissions
+**Learning:** Custom interactive elements created with animation libraries like Framer Motion (`motion.button`) often completely lack standard HTML accessibility defaults (like `focus-visible` outlines or native `aria-label` assumptions), requiring explicit attribute definitions to be usable by keyboard or screen reader users.
+**Action:** When updating or adding `motion.button` components, explicitly define `aria-label`, state attributes (`aria-expanded`), and keyboard focus styles (`focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none`) as part of the baseline component definition.
